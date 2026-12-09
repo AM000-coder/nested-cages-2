@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nested Cages: The Architecture of Love and Constraint</title>
+<meta name="claude:search" content="An interactive academic essay and simulator that models people as nested cages of freedom, inspired by the film Dangerous Beauty. Readers follow Veronica Franco through three phases, then add characters and watch cross-section cage diagrams and philosophy-based analysis update. Similar to a relationship-mapping and character-conflict tool for writers.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+<style>
+:root{--bg:#eceee9;--fg:#14201f;--mut:#51605d;--card:#f8f9f6;--line:#c5cdc6;--acc:#0f766e;--hd:#eceee9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1716;--fg:#e6ece9;--mut:#9bb0aa;--card:#16221f;--line:#2c3e3a;--acc:#5eead4;--hd:#0e1716;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1716;--fg:#e6ece9;--mut:#9bb0aa;--card:#16221f;--line:#2c3e3a;--acc:#5eead4;--hd:#0e1716;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 "Cormorant Garamond",Georgia,serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:10}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--hd);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;font:500 14px "IBM Plex Sans",system-ui,sans-serif}
+nav button{background:none;border:0;color:var(--mut);padding:8px 12px;border-radius:6px;cursor:pointer;white-space:nowrap;font:inherit}
+nav button[aria-current=true]{color:var(--fg);background:var(--card);box-shadow:inset 0 -2px var(--acc)}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+section{display:none}section.on{display:block}
+h1{font-size:clamp(40px,9vw,68px);line-height:1;margin:.3em 0 .1em;font-weight:600}
+h2{font-size:30px;margin:1.4em 0 .3em;font-weight:600}h3{font-size:22px;margin:1.2em 0 .2em}
+p,li{max-width:68ch}.sub{font-size:22px;color:var(--mut);margin:0 0 1em}
+.ui,label,button,select,input,.pill,.cap{font:400 14px/1.4 "IBM Plex Sans",system-ui,sans-serif}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.two{grid-template-columns:1fr}}
+.cv{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
+.cap{color:var(--mut)}
+code{font:13px "IBM Plex Sans",monospace;background:var(--card);padding:1px 5px;border-radius:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button,.btn{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px 12px;border-radius:6px;cursor:pointer}
+.tabs button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.row{display:grid;grid-template-columns:130px 1fr 24px;gap:6px;align-items:center;margin:2px 0}
+select,input[type=text]{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px;width:100%}
+.hd{display:flex;gap:8px;margin-bottom:8px}.sw{width:14px;height:14px;border-radius:3px;flex:none;margin-top:8px}
+.note{border-left:3px solid var(--acc);padding:4px 12px;color:var(--mut)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.refs{padding-left:20px}.refs li{margin:6px 0;max-width:68ch}.refs a{color:var(--acc)}
+</style></head><body>
+<nav aria-label="Pages"><button data-p="intro">1 · Concept</button><button data-p="method">2 · Method</button><button data-p="case">3 · Veronica</button><button data-p="sim">4 · Simulator</button></nav>
+<main>
+
+<section id="intro">
+<h1>Nested Cages</h1><p class="sub">The Architecture of Love and Constraint</p>
+<p>In <i>Dangerous Beauty</i>, Veronica Franco has served the King of France and, in doing so, helped save Venice. War then empties the city of its noblemen. As the best-informed woman in town, she tells the waiting wives what has become of their husbands. A childhood friend, now one of those wives, laments being caged and envies Veronica’s apparent freedom. Veronica answers that she is only in a larger cage.</p>
+<p>The film is about gender inequality. This project takes the line further: everyone, from king to street prostitute, lives inside a cage. A <b>cage</b> is the boundary of a person’s capacity to carry out their own will. Its <b>size</b> is how far that will reaches. Its <b>material</b> is what stops it. Its <b>nesting</b> is whose cage it sits inside.</p>
+<div class="two">
+<div class="card"><h3>Macro laws (Philia)</h3><p>Class, gender, law, marriage and patronage fix a person’s baseline room. Aristotle’s unequal friendship says love and honor are distributed in proportion to rank, so the lesser party gives more affection and receives less power. Sadler’s account of marriage shows how a social institution reproduces that proportion across generations.</p></div>
+<div class="card"><h3>Micro laws (Eros)</h3><p>Desire, attachment, shame and sunk investment shrink or stretch the cage from the inside. Plato’s Eros is lack, so wanting makes us dependent. Path dependence makes yesterday’s choices tomorrow’s bars.</p></div></div>
+<h2>How cages meet</h2>
+<p>Cages <b>nest</b> (one sits inside another), <b>overlap</b> (a shared domain), <b>interlock</b> (mutual dependence between near-equals) or stay <b>isolated</b>. Several cages can sit inside one larger cage, which divides its space into compartments.</p>
+<p><b>At the macro level</b>, nesting can mean protection and patronage, but it also reproduces hierarchy and enables exploitation. <b>At the micro level</b>, the same nesting can feel like care or like confinement, depending on attachment, shame and how much control the larger party wants. Even Venice’s other courtesans, with cheaper rooms and fewer patrons, show the same architecture at a smaller scale.</p>
+<p class="note">The cage is a boundary, not a set of bars. The diagrams therefore show only the outer frame: its size, shape and position relative to other frames.</p>
+</section>
+
+<section id="method">
+<h1 style="font-size:46px">Method</h1><p class="sub">Inputs, scores and rules</p>
+<p>Each character gets seven 0–10 scores (class, legal standing, economic dependence, social capital, internalized shame, path dependence, control desire), one attachment style, and a marginalization flag. A historical context shifts legal standing and the marginalization penalty. Each relationship has a type that sets its closeness.</p>
+<div class="card ui">
+<p><b>Macro freedom</b> (width) = .25·Class + .25·Legal + .20·(1−Dependence) + .15·Capital + .15·(1−Marginality×context)</p>
+<p><b>Micro freedom</b> (height) = 1 − (.30·Shame + .30·PathDep + .25·Attachment + .15·Control/2)</p>
+<p><b>Size</b> = 100 × (.65·Macro + .35·Micro)</p>
+<p><b>Containment</b> of <i>i</i> by <i>j</i> = relation weight × (size gap + .30·Dependence<sub>i</sub> + .25·Control<sub>j</sub>). Above .40, <i>i</i> nests inside <i>j</i>.</p>
+<p><b>Fragility</b> (Toop) = closeness × (1 − legal protection of the weaker party)</p></div>
+<h3>Materials: what the walls are made of</h3>
+<ul><li><b>Stone</b>: law, rank and institutions (Sadler)</li><li><b>Gold</b>: economic and resource dependence (Aristotle; Pfeffer–Salancik; Emerson)</li><li><b>Glass</b>: internalized shame and stigma</li><li><b>Thread</b>: attachment and sunk investment (Bowlby; Pierson; Rusbult)</li></ul>
+<p>The largest weighted component names the material. High path dependence plus high control desire adds Lockhart’s <i>Singular Cage</i> (exclusivity as unique value).</p>
+<h3>Sources</h3>
+<h3 style='font-size:19px'>Core readings</h3>
+<ul class='refs ui'>
+<li>Aristotle, <i>Nicomachean Ethics</i> VIII–IX (friendship between unequals, proportional love), trans. W. D. Ross: <a href='https://classics.mit.edu/Aristotle/nicomachaen.8.viii.html' target='_blank' rel='noopener'>Book VIII</a> · <a href='https://classics.mit.edu/Aristotle/nicomachaen.9.ix.html' target='_blank' rel='noopener'>Book IX</a></li>
+<li>Plato, <i>Symposium</i> (Eros as lack; Diotima’s speech), trans. B. Jowett: <a href='https://www.gutenberg.org/ebooks/1600' target='_blank' rel='noopener'>Project Gutenberg</a></li>
+<li>Brook J. Sadler, “Love and Marriage,” ch. 12, pp. 141–156, and Jennifer Ryan Lockhart, “The Normative Potency of Sexually Exclusive Love,” ch. 7, pp. 83–92, in A. M. Martin (ed.), <i>The Routledge Handbook of Love in Philosophy</i> (2019): <a href='https://www.routledge.com/The-Routledge-Handbook-of-Love-in-Philosophy/Martin/p/book/9781138184442' target='_blank' rel='noopener'>publisher page</a> · <a href='https://doi.org/10.4324/9781315645209' target='_blank' rel='noopener'>volume DOI</a></li>
+<li>Alison Toop, “Romantic Love in a Political Liberal Society,” ch. 13, pp. 200–223; Neil Delaney, “Erotic Thoughts,” ch. 8, pp. 124–130; Christopher Bennett, “Erich Fromm on Love and Union,” ch. 5, pp. 73–86, in A. Grahle, N. McKeever and J. Saunders (eds.), <i>Philosophy of Love in the Past, Present, and Future</i> (2022): <a href='https://www.routledge.com/Philosophy-of-Love-in-the-Past-Present-and-Future/Grahle-McKeever-Saunders/p/book/9780367444211' target='_blank' rel='noopener'>publisher page</a> · <a href='https://doi.org/10.4324/9781003014331' target='_blank' rel='noopener'>volume DOI</a></li>
+</ul>
+<h3 style='font-size:19px'>Supporting social science</h3>
+<ul class='refs ui'>
+<li>Hazan, C. and Shaver, P. (1987), “Romantic love conceptualized as an attachment process,” <i>JPSP</i> 52(3): 511–524. This applies Bowlby’s and Ainsworth’s attachment theory to adults. <a href='https://doi.org/10.1037/0022-3514.52.3.511' target='_blank' rel='noopener'>DOI</a></li>
+<li>Pierson, P. (2000), “Increasing Returns, Path Dependence, and the Study of Politics,” <i>APSR</i> 94(2): 251–267. <a href='https://ideas.repec.org/a/cup/apsrev/v94y2000i02p251-267_22.html' target='_blank' rel='noopener'>record</a></li>
+<li>Rusbult, C. (1980), “Commitment and satisfaction in romantic associations: a test of the investment model,” <i>JESP</i> 16(2): 172–186. <a href='https://doi.org/10.1016/0022-1031(80)90007-4' target='_blank' rel='noopener'>DOI</a></li>
+<li>Emerson, R. M. (1962), “Power-Dependence Relations,” <i>American Sociological Review</i> 27(1): 31–41 (Richard Emerson, the sociologist). <a href='https://doi.org/10.2307/2089716' target='_blank' rel='noopener'>DOI</a></li>
+<li>Pfeffer, J. and Salancik, G. (1978), <i>The External Control of Organizations</i>. <a href='https://www.gsb.stanford.edu/faculty-research/books/external-control-organizations-resource-dependence-perspective' target='_blank' rel='noopener'>publisher page</a></li>
+<li>Bourdieu, P. (1986), “The Forms of Capital.” <a href='https://www.marxists.org/reference/subject/philosophy/works/fr/bourdieu-forms-capital.htm' target='_blank' rel='noopener'>full text</a></li>
+</ul>
+<p class='cap'>The two handbooks are paywalled, so the links go to publisher pages that list each chapter. Page ranges are the printed ones.</p>
+</section>
+
+<section id="case">
+<h1 style="font-size:46px">Veronica’s timeline</h1><p class="sub">Three phases, one tool</p>
+<div class="tabs" id="ph" role="group" aria-label="Phase"></div>
+<div class="cv" id="cv1"></div>
+<p class="cap">Hover a cage for its scores. Dashed lines show relationships that are not nesting. Scores are illustrative judgments for teaching, not film facts.</p>
+<div id="phtxt"></div>
+<p class="note">Phase 2 shows the tool best. It is the only phase where a king, a patrician, a courtesan and a wife are all in play, so nesting, overlap, a shared parent cage and different materials all appear at once.</p>
+</section>
+
+<section id="sim">
+<h1 style="font-size:46px">Cage simulator</h1><p class="sub">Add as many characters as you need and relate them</p>
+<div class="card ui"><label>Context <select id="ctx" style="width:auto"></select></label></div>
+<div id="chars"></div>
+<div class="ui"><button class="btn" id="add">Add character</button></div>
+<div class="card ui"><b>Relationships</b><div id="rels"></div></div>
+<div class="cv" id="cv2"></div>
+<div class="card" id="rep"></div>
+<div class="card note">Early-stage project. The model is a first sketch of a research question about how freedom is constrained and shared between people. A practical use today is narrative design: mapping character relationships, setting power imbalances and tuning conflict in novels, screenplays and games.</div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const CTX={'Venice, 1574':{L:-1,mg:1.5},'Victorian England':{L:-.5,mg:1.3},'Modern liberal democracy':{L:1,mg:.7}};
+const ATT={secure:0,avoidant:.45,anxious:.6,disorganized:.85};
+const REL={None:[0,0],Romantic:[.9,1],Kin:[.7,1],Patronage:[.6,1],Friendship:[.6,.5],Adversarial:[.3,.7]};
+const KEYS=[['P','Class / status'],['L','Legal standing'],['E','Economic dependence'],['K','Social capital'],['H','Internalized shame'],['D','Path dependence'],['C','Control desire']];
+const ID={'Monarch':{P:10,L:10,E:0,K:10,H:1,D:2,C:7,A:'secure',M:0},'Patrician':{P:9,L:9,E:1,K:8,H:2,D:4,C:5,A:'secure',M:0},'Noble wife':{P:7,L:4,E:8,K:5,H:4,D:6,C:3,A:'anxious',M:1},'Courtesan':{P:5,L:5,E:3,K:8,H:2,D:5,C:4,A:'secure',M:1},'Street prostitute':{P:1,L:1,E:9,K:2,H:7,D:6,C:1,A:'anxious',M:1},'Servant':{P:2,L:3,E:8,K:2,H:4,D:5,C:1,A:'avoidant',M:1},'Church tribunal':{P:9,L:10,E:0,K:9,H:0,D:2,C:8,A:'avoidant',M:0}};
+const PAL=['#b4233c','#0f766e','#a16207','#6d28d9','#be185d','#1d4ed8','#4d7c0f','#c2410c'],ST={Stone:[[],6],Gold:[[],3.5],Glass:[[2,7],3],Thread:[[11,8],2.5]};
+const MT={Stone:'Structural: law, rank and institutions set the bars (Sadler).',Gold:'Resource dependence: whoever controls the income controls the walls (Aristotle; Emerson).',Glass:'Internalized: shame and stigma make walls the person helps maintain.',Thread:'Relational: insecure attachment and sunk investment tether the person (Bowlby; Pierson).'};
+const CN={Stone:'Sadler’s Constructed Cage',Gold:'Aristotle’s Proportional Cage',Glass:'Shame-Glass Cage',Thread:'Bowlby’s Tether Cage'};
+
+function score(c,x){
+ const L=clamp(c.L+x.L,0,10),mg=c.M?.8*x.mg:0;
+ const mac=clamp(.25*c.P/10+.25*L/10+.2*(1-c.E/10)+.15*c.K/10+.15*(1-mg));
+ const mic=clamp(1-(.3*c.H/10+.3*c.D/10+.25*ATT[c.A]+.15*c.C/20));
+ const sc={Stone:.5*(1-L/10)+.5*(1-c.P/10),Gold:c.E/10,Glass:.5*c.H/10+.5*Math.min(1,mg),Thread:.5*ATT[c.A]+.5*c.D/10};
+ const mat=Object.keys(sc).sort((a,b)=>sc[b]-sc[a])[0];
+ return {mac,mic,S:Math.round(100*(.65*mac+.35*mic)),mat,eL:L,cage:c.D>=7&&c.C>=6?'Lockhart’s Singular Cage':CN[mat]};
+}
+function analyze(ch,rl,cx){
+ const x=CTX[cx],cs=ch.map(c=>({...c,...score(c,x)}));
+ const pr=rl.filter(r=>r[2]!=='None').map(([a,b,t])=>{
+  const w=REL[t],g=(i,j)=>Math.max(0,(cs[i].S-cs[j].S)/100);
+  const ct=(j,i)=>cs[j].S>cs[i].S?w[1]*(g(j,i)+.3*cs[i].E/10+.25*cs[j].C/10):0;
+  return {a,b,t,cl:w[0],ab:ct(a,b),ba:ct(b,a)}});
+ cs.forEach(c=>c.par=-1);
+ cs.forEach((c,i)=>{let best=.4;pr.forEach(p=>{if(p.a!==i&&p.b!==i)return;const v=p.a===i?p.ba:p.ab;if(v>best){best=v;c.par=p.a===i?p.b:p.a}})});
+ pr.forEach(p=>{p.k=cs[p.a].par===p.b||cs[p.b].par===p.a?'nested':(Math.abs(cs[p.a].S-cs[p.b].S)<12&&p.cl>=.6?'interlocked':'overlap')});
+ return {cs,pr,x};
+}
+const kids=(m,i)=>m.cs.map((c,k)=>k).filter(k=>m.cs[k].par===i);
+const rootOf=(m,i)=>m.cs[i].par<0?i:rootOf(m,m.cs[i].par);
+const depth=(m,i)=>m.cs[i].par<0?0:1+depth(m,m.cs[i].par);
+function layout(m,W){const H=340;
+ const cs=m.cs,place=(i,x,y,w,h)=>{cs[i].r={x,y,w,h};const k=kids(m,i),s=w/k.length;k.forEach((c,n)=>place(c,x-w/2+s*(n+.5),y+h*.06,s*.9*(.5+.45*cs[c].mac),h*(.38+.42*cs[c].mic)))};
+ const shift=(i,d)=>{cs[i].r.x+=d;kids(m,i).forEach(k=>shift(k,d))};
+ const roots=kids(m,-1),cols=Math.max(1,Math.min(roots.length,Math.floor(W/160))),sl=W/cols;
+ roots.forEach((i,n)=>place(i,sl*(n%cols+.5),H*(Math.floor(n/cols)+.5),sl*(.42+.5*cs[i].mac),H*.92*(.45+.45*cs[i].mic)));
+ roots.forEach((i,n)=>{const prev=roots.slice(n-n%cols,n);if(n%cols&&m.pr.some(p=>p.k!=='nested'&&((rootOf(m,p.a)===i&&prev.includes(rootOf(m,p.b)))||(rootOf(m,p.b)===i&&prev.includes(rootOf(m,p.a))))))shift(i,-.3*Math.min(cs[roots[n-1]].r.w,cs[i].r.w))});
+ return H*Math.ceil(roots.length/cols);
+}
+function sketch(host,get){return p=>{
+ let cache={},fg='#000';const L=(a,b)=>a+(b-a)*.18;
+ const wd=()=>host.clientWidth,ht=()=>Math.round(clamp(wd()*.75,300,440),0);
+ p.setup=()=>{p.createCanvas(wd(),ht());p.textFont('IBM Plex Sans, system-ui, sans-serif');fg=getComputedStyle(host).color};
+ p.windowResized=()=>{p.resizeCanvas(wd(),ht());fg=getComputedStyle(host).color};
+ p.draw=()=>{
+  p.clear();const m=get();if(!m)return;if(p.frameCount%30===0)fg=getComputedStyle(host).color;
+  const HH=layout(m,p.width);if(p.height!==HH){p.resizeCanvas(p.width,HH);return}const ord=m.cs.map((c,i)=>i).sort((a,b)=>depth(m,a)-depth(m,b));let hv=-1;
+  const ctx=p.drawingContext;
+  ord.forEach(i=>{const t=m.cs[i].r,r=cache[i]=cache[i]?{x:L(cache[i].x,t.x),y:L(cache[i].y,t.y),w:L(cache[i].w,t.w),h:L(cache[i].h,t.h)}:{...t};
+   if(Math.abs(p.mouseX-r.x)<r.w/2&&Math.abs(p.mouseY-r.y)<r.h/2)hv=i;});
+  ord.forEach(i=>{const c=m.cs[i],r=cache[i],col=p.color(PAL[i%PAL.length]),[d,w]=ST[c.mat];
+   col.setAlpha(34);p.fill(col);col.setAlpha(255);p.stroke(col);p.strokeWeight(w+(hv===i?2:0));ctx.setLineDash(d);
+   p.rectMode(p.CENTER);p.rect(r.x,r.y,r.w,r.h,16);
+   if(c.mat==='Gold'){p.noFill();p.stroke('#ca8a04');p.strokeWeight(1.5);p.rect(r.x,r.y,r.w+9,r.h+9,18)}
+   ctx.setLineDash([]);p.noStroke();p.fill(fg);p.textAlign(p.LEFT,p.TOP);p.textSize(13);p.textStyle(p.BOLD);
+   p.text(c.name,r.x-r.w/2+10,r.y-r.h/2+8);p.textStyle(p.NORMAL);p.textSize(11);p.text(c.mat+' · '+c.S,r.x-r.w/2+10,r.y-r.h/2+25)});
+  m.pr.filter(q=>q.k!=='nested').forEach(q=>{const a=cache[q.a],b=cache[q.b];if(!a||!b)return;p.stroke(fg);p.strokeWeight(1.2);ctx.setLineDash([4,5]);p.line(a.x,a.y,b.x,b.y);ctx.setLineDash([]);
+   p.noStroke();p.fill(fg);p.textAlign(p.CENTER,p.BOTTOM);p.textSize(11);p.text(q.t+' · '+q.k,(a.x+b.x)/2,(a.y+b.y)/2-3)});
+  if(hv>=0){const c=m.cs[hv];p.noStroke();p.fill(fg);p.textAlign(p.CENTER,p.BOTTOM);p.textSize(12);p.text(`${c.name}: macro ${Math.round(c.mac*100)} · micro ${Math.round(c.mic*100)} · size ${c.S}`,p.width/2,p.height-6)}
+ }}}
+function report(m){
+ let h='';const N=i=>m.cs[i].name;
+ m.cs.forEach(c=>h+=`<p><b>${c.name}</b>, ${c.cage}. ${MT[c.mat]} Size ${c.S} (macro ${Math.round(c.mac*100)}, micro ${Math.round(c.mic*100)}).</p>`);
+ m.pr.forEach(p=>{
+  if(p.k==='nested'){const o=m.cs[p.a].par===p.b?p.b:p.a,i=o===p.a?p.b:p.a,fr=p.cl*(1-m.cs[i].eL/10);
+   h+=`<p><b>${N(i)} inside ${N(o)}.</b> Under Aristotle’s unequal friendship, affection is paid in proportion to rank, so ${N(i)} owes ${N(o)} more than ${N(o)} owes back.`;
+   if(fr>.5)h+=` Toop would call this a systemic vulnerability: closeness is high (${p.cl}) while legal protection is thin, so intimate knowledge becomes leverage.`;
+   if(['Romantic','Patronage'].includes(p.t)&&m.cs[o].C>=6&&m.cs[i].E>=5)h+=` Fromm and Bennett’s test applies: with this much control and dependence, intimacy risks becoming a currency or a weapon rather than an expression.`;
+   h+='</p>'}
+  else if(p.k==='interlocked')h+=`<p><b>${N(p.a)} and ${N(p.b)} interlock.</b> Their sizes are near-equal and the bond is strong, so each is a wall of the other’s cage. Emerson’s power–dependence and Plato’s mutual lack both predict volatility and a strong pull to stay.</p>`;
+  else h+=`<p><b>${N(p.a)} and ${N(p.b)} overlap.</b> They share a domain (${p.t.toLowerCase()}) without either containing the other, which leaves each room to trade information and capital across the line.</p>`});
+ kids(m,-1).concat(m.cs.map((c,i)=>i)).filter((v,i,a)=>a.indexOf(v)===i).forEach(i=>{const k=kids(m,i);if(k.length>1)h+=`<p><b>${N(i)}</b> holds ${k.length} cages at once, which divides its space into compartments. In resource-dependence terms, ${N(i)} controls what each occupant needs and can set one against another.</p>`});
+ return h}
+
+/* Case study */
+const V1={name:'Veronica',P:4,L:3,E:8,K:3,H:3,D:6,C:2,A:'anxious',M:1},V2={...ID.Courtesan,name:'Veronica',K:9},V3={name:'Veronica',P:5,L:6,E:2,K:8,H:1,D:3,C:3,A:'secure',M:1};
+const MV={...ID.Patrician,name:'Marco'},BE={name:'Beatrice',...ID['Noble wife'],E:8,D:4,A:'secure'};
+const PH=[
+ {t:'Before the city’s courtesan',c:[V1,MV,BE],r:[[0,1,'Romantic'],[0,2,'Friendship']],x:'Veronica has love and education but no dowry, so marriage is the only door and Marco’s family decides it. Her cage is small and mostly Stone and Thread: law and class limit her, and her hope in one man tethers her.'},
+ {t:'City courtesan and savior',c:[{...ID.Monarch,name:'The King'},V2,MV,BE],r:[[0,1,'Patronage'],[1,2,'Romantic'],[1,3,'Friendship']],x:'Her cage grows through capital (information, patrons, a literary voice), yet she now sits inside the King’s. Marco’s cage overlaps hers without containing it, and Beatrice, caged by marriage, is linked to her only by friendship and by the news Veronica carries. One diagram shows protection, dependence and solidarity together.'},
+ {t:'After the trial',c:[{...ID['Church tribunal'],name:'The Tribunal'},V3,MV],r:[[0,1,'Adversarial'],[1,2,'Romantic']],x:'Acquittal lowers Veronica’s economic dependence and shame, so she is freer than before. But the tribunal’s cage, the largest in the room, still stands around the city. Freedom here is a bigger room, not an absence of walls.'}];
+let ph=0;const mk1=()=>analyze(PH[ph].c,PH[ph].r,'Venice, 1574');
+function drawPh(){$('#ph').innerHTML=PH.map((q,i)=>`<button aria-pressed="${i===ph}" data-i="${i}">${i+1}. ${q.t}</button>`).join('');const m=mk1();$('#phtxt').innerHTML=`<p>${PH[ph].x}</p>`+report(m)}
+$('#ph').onclick=e=>{const b=e.target.closest('button');if(b){ph=+b.dataset.i;drawPh()}};
+
+/* Simulator */
+const S={ctx:'Venice, 1574',ch:[{...ID.Monarch,name:'King',id:'Monarch'},{...ID.Courtesan,name:'Veronica',id:'Courtesan'},{...ID['Noble wife'],name:'Beatrice',id:'Noble wife'}],rl:[[0,1,'Patronage'],[1,2,'Friendship']]};
+$('#ctx').innerHTML=Object.keys(CTX).map(k=>`<option>${k}</option>`).join('');
+const rels=()=>S.rl;
+const mk2=()=>analyze(S.ch,rels(),S.ctx);
+function card(c,i){return `<div class="card ui" data-i="${i}"><div class="hd"><span class="sw" style="background:${PAL[i%PAL.length]}"></span><input type="text" data-k="name" value="${c.name}" aria-label="Name"><select data-k="id" aria-label="Identity">${Object.keys(ID).map(k=>`<option${k===c.id?' selected':''}>${k}</option>`).join('')}</select>${S.ch.length>1?'<button class="btn" data-del aria-label="Remove">×</button>':''}</div>`+
+ KEYS.map(([k,l])=>`<div class="row"><label for="s${i}${k}">${l}</label><input id="s${i}${k}" type="range" min="0" max="10" data-k="${k}" value="${c[k]}"><output>${c[k]}</output></div>`).join('')+
+ `<div class="row"><label>Attachment</label><select data-k="A">${Object.keys(ATT).map(a=>`<option${a===c.A?' selected':''}>${a}</option>`).join('')}</select></div><div class="row"><label>Marginalized group</label><input type="checkbox" data-k="M"${c.M?' checked':''}></div></div>`}
+function build(){$('#chars').innerHTML=S.ch.map(card).join('');
+ const nm=S.ch.map(c=>c.name),ty=Object.keys(REL).filter(k=>k!=='None'),op=(l,v)=>l.map((k,x)=>`<option value="${x}"${x===v?' selected':''}>${k}</option>`).join('');
+ $('#rels').innerHTML=S.rl.map(([i,j,t],x)=>`<div class="row" style="grid-template-columns:1fr 130px 32px"><span>${nm[i]} – ${nm[j]}</span><select data-r="${x}" aria-label="Relationship type">${ty.map(k=>`<option${k===t?' selected':''}>${k}</option>`).join('')}</select><button class="btn" data-rd="${x}" aria-label="Remove relationship">×</button></div>`).join('')+(S.ch.length>1?`<div class="row" style="grid-template-columns:1fr 1fr 1fr auto;margin-top:10px"><select id="ra" aria-label="From">${op(nm,0)}</select><select id="rb" aria-label="To">${op(nm,1)}</select><select id="rt" aria-label="Type">${ty.map(k=>`<option>${k}</option>`).join('')}</select><button class="btn" id="radd">Add</button></div>`:'');upd()}
+function upd(){$('#rep').innerHTML=report(mk2())}
+$('#chars').addEventListener('input',e=>{const d=e.target.closest('[data-i]'),k=e.target.dataset.k;if(!d||!k)return;const c=S.ch[+d.dataset.i];
+ if(k==='id'){Object.assign(c,ID[e.target.value],{id:e.target.value});build()}
+ else{c[k]=k==='name'?e.target.value:k==='A'?e.target.value:k==='M'?+e.target.checked:+e.target.value;if(e.target.type==='range')e.target.nextElementSibling.textContent=c[k];upd()}});
+$('#chars').addEventListener('change',e=>{if(e.target.dataset.k==='name')build()});
+$('#chars').addEventListener('click',e=>{if(e.target.hasAttribute('data-del')){const k=+e.target.closest('[data-i]').dataset.i;S.ch.splice(k,1);S.rl=S.rl.filter(r=>r[0]!==k&&r[1]!==k).map(([a,b,t])=>[a>k?a-1:a,b>k?b-1:b,t]);build()}});
+$('#add').onclick=()=>{S.ch.push({...ID.Servant,name:'Character '+(S.ch.length+1),id:'Servant'});build()};
+$('#rels').onchange=e=>{if(e.target.dataset.r!==undefined){S.rl[+e.target.dataset.r][2]=e.target.value;upd()}};
+$('#rels').onclick=e=>{const d=e.target.dataset;if(d.rd!==undefined){S.rl.splice(+d.rd,1);build()}else if(e.target.id==='radd'){const a=+$('#ra').value,b=+$('#rb').value;if(a===b)return;const x=S.rl.findIndex(r=>(r[0]===a&&r[1]===b)||(r[0]===b&&r[1]===a)),t=$('#rt').value;if(x>=0)S.rl[x][2]=t;else S.rl.push([a,b,t]);build()}};
+$('#ctx').onchange=e=>{S.ctx=e.target.value;upd()};
+
+/* Pages */
+let inst={};
+function go(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===id));
+ if(id==='case'&&!inst.case){drawPh();inst.case=new p5(sketch($('#cv1'),mk1),$('#cv1'))}
+ if(id==='sim'&&!inst.sim){build();inst.sim=new p5(sketch($('#cv2'),mk2),$('#cv2'))}
+ if(inst[id])inst[id].windowResized();scrollTo(0,0)}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.p}};
+const route=()=>go(['intro','method','case','sim'].includes(location.hash.slice(1))?location.hash.slice(1):'intro');
+addEventListener('hashchange',route);route();
+</script></body></html>
